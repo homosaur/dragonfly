@@ -50,6 +50,7 @@ Layout
 @import "layout/_coordinates.css";
 @import "layout/_aspect-ratios.css";
 @import "layout/_floats.css";
+@import "layout/_width.css";
 
 /*
 Colors and Decorators

@@ -2,4 +2,9 @@
 .position-relative  { position: relative; }
 .position-absolute  { position: absolute; }
 .position-fixed     { position: fixed; }
-.position-sticky    { position: sticky; }
+/* this is an assumption you are welcome to change */
+.position-sticky    {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}

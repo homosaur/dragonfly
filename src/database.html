@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Application Demo</title>
+    <link rel="stylesheet" href="/dragonfly.min.css">
+    <style>
+        /*  simple grid layout  */
+        #site-container {
+            grid-template-rows: 75px 1fr 50px;
+        }
+    </style>
+</head>
+<body class="display-grid humanist gridtemplatecolumns-3" id="site-container">
+    <header
+        class="pa1 gridcolumn-3 gridcolumnstart-1 gridrowstart-1 display-grid gridtemplatecolumns-5 alignitems-center backgroundcolor-blue-10 position-sticky z-index-10"
+            id="site-header">
+        <logo class="gridcolumn-3">
+            <h1 class="f2">Recipe Browser</h1>
+        </logo>
+        <search class="gridcolumn-2" id="site-search">
+            <input class="backgroundcolor-gray-11 width-100" type="text" id="text-input"
+                   placeholder="Search the database...">
+        </search>
+    </header>
+    <main class="pv1 ph5 gridcolumn-2 gridcolumnstart-1 gridrowstart-2" id="site-content"></main>
+    <aside class="pa1 gridcolumn-1 gridcolumnstart-3 gridrowstart-2" id="site-sidebar"></aside>
+    <footer class="pa1 gridcolumn-3 gridcolumnstart-1 gridrowstart-3" id="site-footer"></footer>
+    <script>
+        const recipes = [
+            {
+                "name": "Classic Spaghetti Carbonara",
+                "ingredients": [
+                    {"item": "spaghetti", "quantity": "1 lb"},
+                    {"item": "pancetta", "quantity": "6 oz"},
+                    {"item": "eggs", "quantity": "4 large"},
+                    {"item": "parmesan cheese", "quantity": "1 cup grated"},
+                    {"item": "black pepper", "quantity": "1 tsp"},
+                    {"item": "garlic", "quantity": "2 cloves"}
+                ],
+                "vegan": false,
+                "vegetarian": false,
+                "dairy_free": false,
+                "gluten_free": false,
+                "spicy": false,
+                "cook_time_minutes": 25,
+                "star_rating": 4.8
+            },
+            {
+                "name": "Quinoa Buddha Bowl",
+                "ingredients": [
+                    {"item": "quinoa", "quantity": "1 cup"},
+                    {"item": "chickpeas", "quantity": "1 can (15 oz)"},
+                    {"item": "sweet potato", "quantity": "1 large"},
+                    {"item": "spinach", "quantity": "2 cups"},
+                    {"item": "avocado", "quantity": "1 medium"},
+                    {"item": "tahini", "quantity": "3 tbsp"},
+                    {"item": "lemon juice", "quantity": "2 tbsp"}
+                ],
+                "vegan": true,
+                "vegetarian": true,
+                "dairy_free": true,
+                "gluten_free": true,
+                "spicy": false,
+                "cook_time_minutes": 35,
+                "star_rating": 4.6
+            },
+            {
+                "name": "Spicy Thai Green Curry",
+                "ingredients": [
+                    {"item": "chicken breast", "quantity": "1 lb"},
+                    {"item": "green curry paste", "quantity": "3 tbsp"},
+                    {"item": "coconut milk", "quantity": "1 can (14 oz)"},
+                    {"item": "thai basil", "quantity": "1/2 cup"},
+                    {"item": "bell peppers", "quantity": "2 medium"},
+                    {"item": "fish sauce", "quantity": "2 tbsp"},
+                    {"item": "jasmine rice", "quantity": "1 cup"}
+                ],
+                "vegan": false,
+                "vegetarian": false,
+                "dairy_free": true,
+                "gluten_free": true,
+                "spicy": true,
+                "cook_time_minutes": 30,
+                "star_rating": 4.7
+            },
+            {
+                "name": "Margherita Pizza",
+                "ingredients": [
+                    {"item": "pizza dough", "quantity": "1 lb"},
+                    {"item": "tomato sauce", "quantity": "1/2 cup"},
+                    {"item": "fresh mozzarella", "quantity": "8 oz"},
+                    {"item": "fresh basil", "quantity": "1/4 cup"},
+                    {"item": "olive oil", "quantity": "2 tbsp"},
+                    {"item": "salt", "quantity": "1 tsp"}
+                ],
+                "vegan": false,
+                "vegetarian": true,
+                "dairy_free": false,
+                "gluten_free": false,
+                "spicy": false,
+                "cook_time_minutes": 20,
+                "star_rating": 4.5
+            },
+            {
+                "name": "Beef Tacos",
+                "ingredients": [
+                    {"item": "ground beef", "quantity": "1 lb"},
+                    {"item": "taco seasoning", "quantity": "1 packet"},
+                    {"item": "corn tortillas", "quantity": "8 pieces"},
+                    {"item": "cheddar cheese", "quantity": "1 cup shredded"},
+                    {"item": "lettuce", "quantity": "2 cups shredded"},
+                    {"item": "tomatoes", "quantity": "2 medium"},
+                    {"item": "sour cream", "quantity": "1/2 cup"}
+                ],
+                "vegan": false,
+                "vegetarian": false,
+                "dairy_free": false,
+                "gluten_free": true,
+                "spicy": true,
+                "cook_time_minutes": 20,
+                "star_rating": 4.4
+            },
+            {
+                "name": "Mushroom Risotto",
+                "ingredients": [
+                    {"item": "arborio rice", "quantity": "1 cup"},
+                    {"item": "mixed mushrooms", "quantity": "1 lb"},
+                    {"item": "vegetable broth", "quantity": "4 cups"},
+                    {"item": "white wine", "quantity": "1/2 cup"},
+                    {"item": "parmesan cheese", "quantity": "1/2 cup grated"},
+                    {"item": "butter", "quantity": "3 tbsp"},
+                    {"item": "onion", "quantity": "1 medium"}
+                ],
+                "vegan": false,
+                "vegetarian": true,
+                "dairy_free": false,
+                "gluten_free": true,
+                "spicy": false,
+                "cook_time_minutes": 45,
+                "star_rating": 4.6
+            },
+            {
+                "name": "Grilled Salmon with Lemon",
+                "ingredients": [
+                    {"item": "salmon fillets", "quantity": "4 pieces (6 oz each)"},
+                    {"item": "lemon", "quantity": "2 medium"},
+                    {"item": "olive oil", "quantity": "3 tbsp"},
+                    {"item": "garlic", "quantity": "3 cloves"},
+                    {"item": "fresh dill", "quantity": "2 tbsp"},
+                    {"item": "salt", "quantity": "1 tsp"},
+                    {"item": "black pepper", "quantity": "1/2 tsp"}
+                ],
+                "vegan": false,
+                "vegetarian": false,
+                "dairy_free": true,
+                "gluten_free": true,
+                "spicy": false,
+                "cook_time_minutes": 15,
+                "star_rating": 4.7
+            },
+            {
+                "name": "Vegan Lentil Soup",
+                "ingredients": [
+                    {"item": "red lentils", "quantity": "1 cup"},
+                    {"item": "vegetable broth", "quantity": "4 cups"},
+                    {"item": "carrots", "quantity": "2 large"},
+                    {"item": "celery", "quantity": "2 stalks"},
+                    {"item": "onion", "quantity": "1 large"},
+                    {"item": "garlic", "quantity": "4 cloves"},
+                    {"item": "cumin", "quantity": "1 tsp"}
+                ],
+                "vegan": true,
+                "vegetarian": true,
+                "dairy_free": true,
+                "gluten_free": true,
+                "spicy": false,
+                "cook_time_minutes": 30,
+                "star_rating": 4.3
+            },
+            {
+                "name": "Chicken Stir Fry",
+                "ingredients": [
+                    {"item": "chicken breast", "quantity": "1 lb"},
+                    {"item": "broccoli", "quantity": "2 cups"},
+                    {"item": "bell peppers", "quantity": "2 medium"},
+                    {"item": "soy sauce", "quantity": "1/4 cup"},
+                    {"item": "ginger", "quantity": "1 tbsp minced"},
+                    {"item": "garlic", "quantity": "3 cloves"},
+                    {"item": "sesame oil", "quantity": "2 tbsp"}
+                ],
+                "vegan": false,
+                "vegetarian": false,
+                "dairy_free": true,
+                "gluten_free": false,
+                "spicy": false,
+                "cook_time_minutes": 20,
+                "star_rating": 4.5
+            },
+            {
+                "name": "Caprese Salad",
+                "ingredients": [
+                    {"item": "fresh mozzarella", "quantity": "8 oz"},
+                    {"item": "tomatoes", "quantity": "3 large"},
+                    {"item": "fresh basil", "quantity": "1/2 cup"},
+                    {"item": "balsamic vinegar", "quantity": "3 tbsp"},
+                    {"item": "olive oil", "quantity": "3 tbsp"},
+                    {"item": "salt", "quantity": "1/2 tsp"},
+                    {"item": "black pepper", "quantity": "1/4 tsp"}
+                ],
+                "vegan": false,
+                "vegetarian": true,
+                "dairy_free": false,
+                "gluten_free": true,
+                "spicy": false,
+                "cook_time_minutes": 10,
+                "star_rating": 4.4
+            },
+            {
+                "name": "Spicy Jambalaya",
+                "ingredients": [
+                    {"item": "andouille sausage", "quantity": "8 oz"},
+                    {"item": "shrimp", "quantity": "1 lb"},
+                    {"item": "long grain rice", "quantity": "1 cup"},
+                    {"item": "bell peppers", "quantity": "2 medium"},
+                    {"item": "celery", "quantity": "2 stalks"},
+                    {"item": "onion", "quantity": "1 large"},
+                    {"item": "cajun seasoning", "quantity": "2 tbsp"},
+                    {"item": "chicken broth", "quantity": "2 cups"}
+                ],
+                "vegan": false,
+                "vegetarian": false,
+                "dairy_free": true,
+                "gluten_free": true,
+                "spicy": true,
+                "cook_time_minutes": 40,
+                "star_rating": 4.6
+            },
+            {
+                "name": "Chocolate Chip Cookies",
+                "ingredients": [
+                    {"item": "all-purpose flour", "quantity": "2 cups"},
+                    {"item": "butter", "quantity": "1 cup"},
+                    {"item": "brown sugar", "quantity": "3/4 cup"},
+                    {"item": "white sugar", "quantity": "1/2 cup"},
+                    {"item": "eggs", "quantity": "2 large"},
+                    {"item": "chocolate chips", "quantity": "2 cups"},
+                    {"item": "vanilla extract", "quantity": "2 tsp"}
+                ],
+                "vegan": false,
+                "vegetarian": true,
+                "dairy_free": false,
+                "gluten_free": false,
+                "spicy": false,
+                "cook_time_minutes": 25,
+                "star_rating": 4.8
+            },
+            {
+                "name": "Greek Salad",
+                "ingredients": [
+                    {"item": "cucumbers", "quantity": "2 large"},
+                    {"item": "tomatoes", "quantity": "3 medium"},
+                    {"item": "red onion", "quantity": "1/2 medium"},
+                    {"item": "feta cheese", "quantity": "6 oz"},
+                    {"item": "kalamata olives", "quantity": "1/2 cup"},
+                    {"item": "olive oil", "quantity": "1/4 cup"},
+                    {"item": "red wine vinegar", "quantity": "2 tbsp"}
+                ],
+                "vegan": false,
+                "vegetarian": true,
+                "dairy_free": false,
+                "gluten_free": true,
+                "spicy": false,
+                "cook_time_minutes": 15,
+                "star_rating": 4.3
+            },
+            {
+                "name": "Beef Chili",
+                "ingredients": [
+                    {"item": "ground beef", "quantity": "2 lbs"},
+                    {"item": "kidney beans", "quantity": "2 cans (15 oz each)"},
+                    {"item": "diced tomatoes", "quantity": "1 can (28 oz)"},
+                    {"item": "chili powder", "quantity": "3 tbsp"},
+                    {"item": "onion", "quantity": "1 large"},
+                    {"item": "garlic", "quantity": "4 cloves"},
+                    {"item": "jalapeño peppers", "quantity": "2 medium"}
+                ],
+                "vegan": false,
+                "vegetarian": false,
+                "dairy_free": true,
+                "gluten_free": true,
+                "spicy": true,
+                "cook_time_minutes": 60,
+                "star_rating": 4.5
+            },
+            {
+                "name": "Vegetable Pad Thai",
+                "ingredients": [
+                    {"item": "rice noodles", "quantity": "8 oz"},
+                    {"item": "tofu", "quantity": "8 oz"},
+                    {"item": "bean sprouts", "quantity": "2 cups"},
+                    {"item": "carrots", "quantity": "2 medium"},
+                    {"item": "pad thai sauce", "quantity": "1/4 cup"},
+                    {"item": "peanuts", "quantity": "1/2 cup crushed"},
+                    {"item": "lime", "quantity": "2 medium"}
+                ],
+                "vegan": true,
+                "vegetarian": true,
+                "dairy_free": true,
+                "gluten_free": true,
+                "spicy": true,
+                "cook_time_minutes": 25,
+                "star_rating": 4.4
+            },
+            {
+                "name": "Chicken Caesar Salad",
+                "ingredients": [
+                    {"item": "chicken breast", "quantity": "2 pieces"},
+                    {"item": "romaine lettuce", "quantity": "2 heads"},
+                    {"item": "parmesan cheese", "quantity": "1/2 cup grated"},
+                    {"item": "caesar dressing", "quantity": "1/2 cup"},
+                    {"item": "croutons", "quantity": "1 cup"},
+                    {"item": "lemon", "quantity": "1 medium"}
+                ],
+                "vegan": false,
+                "vegetarian": false,
+                "dairy_free": false,
+                "gluten_free": false,
+                "spicy": false,
+                "cook_time_minutes": 20,
+                "star_rating": 4.2
+            },
+            {
+                "name": "Banana Pancakes",
+                "ingredients": [
+                    {"item": "bananas", "quantity": "3 large"},
+                    {"item": "eggs", "quantity": "2 large"},
+                    {"item": "oat flour", "quantity": "1/2 cup"},
+                    {"item": "baking powder", "quantity": "1 tsp"},
+                    {"item": "cinnamon", "quantity": "1/2 tsp"},
+                    {"item": "vanilla extract", "quantity": "1 tsp"},
+                    {"item": "maple syrup", "quantity": "1/4 cup"}
+                ],
+                "vegan": false,
+                "vegetarian": true,
+                "dairy_free": true,
+                "gluten_free": true,
+                "spicy": false,
+                "cook_time_minutes": 15,
+                "star_rating": 4.6
+            },
+            {
+                "name": "Korean Kimchi Fried Rice",
+                "ingredients": [
+                    {"item": "cooked rice", "quantity": "3 cups"},
+                    {"item": "kimchi", "quantity": "1 cup"},
+                    {"item": "pork belly", "quantity": "4 oz"},
+                    {"item": "eggs", "quantity": "2 large"},
+                    {"item": "sesame oil", "quantity": "2 tbsp"},
+                    {"item": "soy sauce", "quantity": "2 tbsp"},
+                    {"item": "green onions", "quantity": "3 stalks"}
+                ],
+                "vegan": false,
+                "vegetarian": false,
+                "dairy_free": true,
+                "gluten_free": false,
+                "spicy": true,
+                "cook_time_minutes": 20,
+                "star_rating": 4.7
+            },
+            {
+                "name": "Mediterranean Hummus Bowl",
+                "ingredients": [
+                    {"item": "hummus", "quantity": "1 cup"},
+                    {"item": "cucumber", "quantity": "1 large"},
+                    {"item": "cherry tomatoes", "quantity": "1 cup"},
+                    {"item": "red onion", "quantity": "1/4 medium"},
+                    {"item": "olives", "quantity": "1/2 cup"},
+                    {"item": "pita bread", "quantity": "2 pieces"},
+                    {"item": "olive oil", "quantity": "2 tbsp"}
+                ],
+                "vegan": true,
+                "vegetarian": true,
+                "dairy_free": true,
+                "gluten_free": false,
+                "spicy": false,
+                "cook_time_minutes": 10,
+                "star_rating": 4.1
+            },
+            {
+                "name": "Honey Garlic Glazed Pork Chops",
+                "ingredients": [
+                    {"item": "pork chops", "quantity": "4 pieces (6 oz each)"},
+                    {"item": "honey", "quantity": "1/4 cup"},
+                    {"item": "soy sauce", "quantity": "3 tbsp"},
+                    {"item": "garlic", "quantity": "4 cloves"},
+                    {"item": "ginger", "quantity": "1 tbsp minced"},
+                    {"item": "olive oil", "quantity": "2 tbsp"},
+                    {"item": "red pepper flakes", "quantity": "1/2 tsp"}
+                ],
+                "vegan": false,
+                "vegetarian": false,
+                "dairy_free": true,
+                "gluten_free": false,
+                "spicy": true,
+                "cook_time_minutes": 25,
+                "star_rating": 4.5
+            }
+        ];
+
+        // render the main body
+        let renderedRecipes = String();
+
+        recipes.forEach(recipe => {
+            let tags = Array();
+
+            if (recipe.vegan === true)  tags.push("vegan");
+            if (recipe.vegetarian === true)  tags.push("vegan");
+            if (recipe.dairy_free === true)  tags.push("dairy free");
+            if (recipe.gluten_free === true)  tags.push("gluten free");
+            if (recipe.spicy === true)  tags.push("spicy");
+
+            const recipeId = recipe.name.replace(/\s/g, '_').toLowerCase();
+
+            renderedRecipes += `
+                <article class="pb5">
+                    <h1 class="f4" id="${recipeId}">${recipe.name}</h1>
+                    <tags>`;
+
+            tags.forEach(tag => {
+                renderedRecipes +=`
+                        <tag class="display-inlineblock mv0 mr0 pv0 ph1 backgroundcolor-green-10">${tag}</tag>
+                `;
+            });
+
+            renderedRecipes += `
+                    </tags>
+                    <h2 class="f2">Ingredients</h2>
+                    <ul>
+            `;
+
+            recipe.ingredients.forEach(ingredient => {
+                renderedRecipes += `
+                        <li>${ingredient.quantity} ${ingredient.item}</li>
+                `;
+            })
+
+            renderedRecipes += `
+                    </ul>
+            `;
+
+
+            renderedRecipes += `
+                </article>
+            `;
+        });
+
+        document.getElementById("site-content").innerHTML = renderedRecipes;
+
+        // render the sidebar of links
+        let renderedRecipeList = String();
+
+        renderedRecipeList += `<ul>`;
+
+        recipes.forEach(recipe => {
+            const recipeId = recipe.name.replace(/\s/g, '_').toLowerCase();
+
+            renderedRecipeList += `
+                <li><a href="#${recipeId}">${recipe.name}</a></li>
+            `;
+        });
+
+        renderedRecipeList += `</ul>`;
+
+        document.getElementById("site-sidebar").innerHTML = renderedRecipeList;
+    </script>
+</body>
+</html>
