@@ -1,9 +1,9 @@
 # To Dos
 
 specific demos
-- code blog
-- simple web app for managing to-dos
-- recipe database
+[ ] code blog
+[-] simple web app for managing to-dos
+[X] recipe database
 
 - add media (images, videos, audio, figures, etc.)
 - add label-type spans

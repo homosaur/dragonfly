@@ -1,9 +1,3 @@
-module.exports = {
-  plugins: [
-    require('postcss-import'),
-    require('autoprefixer'),
-    require('cssnano')({  
-        preset: 'default'
-    })
-  ]
-} 
+import {defineConfig} from "vite";
+
+export default defineConfig({});

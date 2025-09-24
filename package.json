@@ -1,24 +1,13 @@
 {
-  "scripts": {
-    "build:css": "mkdir -p dist && postcss src/dragonfly.css -o dist/dragonfly.min.css",
-    "watch:css": "mkdir -p dist && postcss src/dragonfly.css -o dist/dragonfly.min.css --watch",
-    "build:html": "mkdir -p dist && cp src/*.html dist/",
-    "build:js": "mkdir -p dist && cp src/*.js dist/",
-    "watch:html": "onchange 'src/*.html' -- npm run build:html",
-    "watch:js": "onchange 'src/*.js' -- npm run build:js",
-    "build:prod": "NODE_ENV=production npm run build:html && npm run build:css && npm run build:js",
-    "serve": "browser-sync start --server 'dist' --files 'dist/*.css, dist/*.html, dist/*.js' --no-notify",
-    "prebuild": "npm run build:html && npm run build:css && npm run build:js",
-    "dev": "npm run prebuild && concurrently \"npm run watch:css\" \"npm run watch:html\" \"npm run watch:js\" \"npm run serve\""
-  },
+  "type": "module",
   "devDependencies": {
-    "autoprefixer": "^10.4.17",
-    "browser-sync": "^3.0.2",
-    "concurrently": "^8.2.2",
-    "cssnano": "^6.0.3",
-    "onchange": "^7.1.0",
-    "postcss": "^8.4.33",
-    "postcss-cli": "^11.0.0",
-    "postcss-import": "^16.0.0"
+    "@sveltejs/vite-plugin-svelte": "^6.2.0",
+    "caniuse-lite": "^1.0.30001743",
+    "svelte": "^5.39.5",
+    "vite": "^7.1.7"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
   }
 }
