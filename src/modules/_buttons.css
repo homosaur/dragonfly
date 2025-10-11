@@ -20,8 +20,18 @@ a.button {
     padding: var(--space-2xs) var(--space-m);
 
     &:hover {
-        /* styles for button element on hover */
-        color: var(--link-color-hover);
-        border-color: var(--link-color-hover);
+        background-color: var(--link-color);
+        color: var(--accessible-color);
+    }
+
+    &:focus {
+        outline: 3px var(--border-style) var(--link-color);
+        background-color: var(--link-color);
+        color: var(--accessible-color);
+    }
+
+    &.button-collapsed,
+    &.collapsed {
+        padding: 0.25em;
     }
 }

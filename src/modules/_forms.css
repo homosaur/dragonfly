@@ -13,6 +13,14 @@ input, select, textarea, output {
     border-radius: var(--border-radius);
     padding: var(--input-padding);
     margin: var(--input-margin) 0;
+
+    &:focus {
+        outline: calc(var(--border-width) * 1.5) var(--border-style) var(--link-color);
+    }
+
+    &::placeholder {
+        color: var(--gray-5);
+    }
 }
 
 /* https://www.cssportal.com/style-input-range/ */

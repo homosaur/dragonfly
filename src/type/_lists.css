@@ -41,3 +41,11 @@ ul li {
         left: -1em;
     }
 }
+
+.list-style-none {
+    list-style: none;
+
+    li::before {
+        display: none;
+    }
+}

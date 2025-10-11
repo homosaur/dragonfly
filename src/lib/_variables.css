@@ -374,8 +374,10 @@
     /* l i n k s */
     --link-color: var(--blue-5);
     --link-decoration-color: var(--blue-4);
-    --link-decoration-thickness: 0.125em;
+    --link-decoration-thickness: 0.0625em;
     --link-underline-offset: 0.09735em;
     --link-color-hover: var(--red-5);
     --link-decoration-color-hover: var(--red-5);
+
+    --accessible-color: var(--gray-11);
 }
